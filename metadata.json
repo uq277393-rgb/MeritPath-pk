@@ -1,0 +1,6 @@
+{
+  "name": "MeritPath PK",
+  "description": "Pakistan & AJK All Competitive Exams Preparation Platform — Prepare Today, Succeed Tomorrow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

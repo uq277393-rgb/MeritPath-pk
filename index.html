@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function () {
+        function isAllowedPopupUrl(rawUrl) {
+          if (typeof rawUrl !== 'string') return false;
+          var trimmed = rawUrl.trim();
+          if (!trimmed || /^about:/i.test(trimmed) || /^javascript:/i.test(trimmed)) return false;
+          try {
+            var parsed = new URL(trimmed, window.location.origin);
+            if (parsed.origin === window.location.origin) return true;
+            var h = parsed.hostname.toLowerCase();
+            if (
+              h === 'accounts.google.com' ||
+              h.endsWith('.firebaseapp.com') ||
+              h.endsWith('.web.app') ||
+              parsed.pathname.indexOf('/__/auth/') !== -1
+            ) {
+              return true;
+            }
+          } catch (e) {
+            return false;
+          }
+          return false;
+        }
+
+        var nativeOpen = window.open ? window.open.bind(window) : null;
+        function allowOpen(url) {
+          return window.__meritpathAllowAuthPopup === true || isAllowedPopupUrl(url);
+        }
+        try {
+          Object.defineProperty(window, 'open', {
+            configurable: true,
+            writable: true,
+            value: function (url, target, features) {
+              if (!allowOpen(url)) {
+                return null;
+              }
+              return nativeOpen ? nativeOpen(url, target, features) : null;
+            },
+          });
+        } catch (e) {
+          if (nativeOpen) {
+            window.open = function (url, target, features) {
+              if (!allowOpen(url)) return null;
+              return nativeOpen(url, target, features);
+            };
+          }
+        }
+
+        var nativeAnchorClick = HTMLAnchorElement.prototype.click;
+        HTMLAnchorElement.prototype.click = function () {
+          var isDownload = this.hasAttribute && this.hasAttribute('download');
+          if (!isDownload && (this.target === '_blank' || /^about:/i.test(this.getAttribute('href') || ''))) {
+            return;
+          }
+          return nativeAnchorClick.apply(this, arguments);
+        };
+
+        var nativeDispatch = EventTarget.prototype.dispatchEvent;
+        EventTarget.prototype.dispatchEvent = function (ev) {
+          if (
+            ev &&
+            ev.type === 'click' &&
+            this instanceof HTMLAnchorElement &&
+            !(this.hasAttribute && this.hasAttribute('download')) &&
+            (this.target === '_blank' || /^about:/i.test(this.getAttribute('href') || ''))
+          ) {
+            return false;
+          }
+          return nativeDispatch.apply(this, arguments);
+        };
+
+        var nativeFormSubmit = HTMLFormElement.prototype.submit;
+        HTMLFormElement.prototype.submit = function () {
+          if (this.target === '_blank' || /^about:/i.test(this.getAttribute('action') || '')) {
+            return;
+          }
+          return nativeFormSubmit.apply(this, arguments);
+        };
+
+        function isInvisibleFullOverlay(el) {
+          if (!el || !(el instanceof HTMLElement)) return false;
+          var root = document.getElementById('root');
+          if (root && root.contains(el)) return false;
+          var style = window.getComputedStyle(el);
+          if (style.pointerEvents === 'none') return false;
+          var rect = el.getBoundingClientRect();
+          var coversBigArea =
+            rect.width >= window.innerWidth * 0.45 && rect.height >= window.innerHeight * 0.45;
+          var isTransparent =
+            parseFloat(style.opacity || '1') === 0 ||
+            style.backgroundColor === 'transparent' ||
+            style.backgroundColor === 'rgba(0, 0, 0, 0)';
+          return (
+            (coversBigArea && (style.position === 'fixed' || style.position === 'absolute') && (isTransparent || !el.textContent.trim())) ||
+            (el.tagName === 'A' && /^about:/i.test(el.getAttribute('href') || ''))
+          );
+        }
+
+        ['click', 'mousedown', 'pointerdown', 'touchstart'].forEach(function (evtName) {
+          window.addEventListener(
+            evtName,
+            function (e) {
+              var target = e.target;
+              if (!(target instanceof HTMLElement)) return;
+              var anchor = target.closest('a');
+              if (anchor) {
+                var href = anchor.getAttribute('href') || '';
+                if (/^about:/i.test(href) || isInvisibleFullOverlay(anchor)) {
+                  e.preventDefault();
+                  e.stopImmediatePropagation();
+                  anchor.remove();
+                  return;
+                }
+              }
+              if (isInvisibleFullOverlay(target)) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                target.style.pointerEvents = 'none';
+              }
+            },
+            true
+          );
+        });
+
+        try {
+          var observer = new MutationObserver(function (mutations) {
+            for (var i = 0; i < mutations.length; i++) {
+              var added = mutations[i].addedNodes;
+              for (var j = 0; j < added.length; j++) {
+                var node = added[j];
+                if (node instanceof HTMLElement && isInvisibleFullOverlay(node)) {
+                  node.style.pointerEvents = 'none';
+                  if (node.tagName === 'A') node.remove();
+                }
+              }
+            }
+          });
+          observer.observe(document.documentElement, { childList: true, subtree: true });
+        } catch (e) {
+          // ignore observer setup errors
+        }
+      })();
+    </script>
+    <script src="https://quge5.com/88/tag.min.js" data-zone="316792" async data-cfasync="false"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MeritPath PK — Latest Jobs in Pakistan 2026, Syllabus & 5,000+ MCQs</title>
+    <meta
+      name="description"
+      content="Prepare Today, Succeed Tomorrow. Pakistan & AJK Competitive Exams Preparation Platform with Latest Jobs in Pakistan 2026, complete syllabi, 5,000+ MCQs packs, AI Notes PDF generator, and timed mock tests."
+    />
+    <meta
+      name="keywords"
+      content="Latest Jobs in Pakistan 2026, MeritPath PK, FPSC, PPSC, SPSC, KPPSC, BPSC, AJKPSC, NTS, Pakistan Army, Navy, Air Force, Police, FIA, IB, WAPDA, Railways, Bank Jobs, MCQs Pakistan, Generate Notes PDF"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="MeritPath PK — Latest Jobs in Pakistan 2026, Syllabus & 5,000+ MCQs" />
+    <meta
+      property="og:description"
+      content="Latest Jobs in Pakistan 2026, FPSC, PPSC, SPSC, KPPSC, BPSC, AJKPSC, NTS, Defence Forces, Police, Teaching, Bank Jobs, WAPDA, Railways syllabi, AI Notes PDF generator and 5,000+ MCQs preparation."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MeritPath PK" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-700 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

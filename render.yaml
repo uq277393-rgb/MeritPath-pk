@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: meritpath-pk
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: VITE_ADSENSE_CLIENT_ID
+        sync: false
+      - key: ADSENSE_PUBLISHER_ID
+        sync: false

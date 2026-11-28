@@ -1,0 +1,517 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student profile, goal settings, reward points, daily ad guard, redeemed points, and 5000 MCQs unlock state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "goalExam": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 150
+        },
+        "studentClass": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50
+        },
+        "goalTargetDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40
+        },
+        "dailyTargetMcqs": {
+          "type": "integer"
+        },
+        "testPoints": {
+          "type": "integer"
+        },
+        "adPoints": {
+          "type": "integer"
+        },
+        "bonusPoints": {
+          "type": "integer"
+        },
+        "totalPoints": {
+          "type": "integer"
+        },
+        "redeemedPoints": {
+          "type": "integer"
+        },
+        "dailyAdDate": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "dailyAdClicks": {
+          "type": "integer"
+        },
+        "streakCount": {
+          "type": "integer"
+        },
+        "lastDailyChallengeDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "referralCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "referredBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastReferralClaimUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "referralCount": {
+          "type": "integer"
+        },
+        "highestUnlockedSet": {
+          "type": "integer"
+        },
+        "completedSetsCount": {
+          "type": "integer"
+        },
+        "adClicksCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "goalExam",
+        "goalTargetDate",
+        "dailyTargetMcqs",
+        "testPoints",
+        "adPoints",
+        "bonusPoints",
+        "totalPoints",
+        "redeemedPoints",
+        "dailyAdDate",
+        "dailyAdClicks",
+        "streakCount",
+        "lastDailyChallengeDate",
+        "referralCode",
+        "referredBy",
+        "lastReferralClaimUid",
+        "referralCount",
+        "highestUnlockedSet",
+        "completedSetsCount",
+        "adClicksCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SetProgress": {
+      "title": "SetProgress",
+      "description": "Completion, attempted/correct/wrong counts, and mastery record for a single 100-MCQ pack (Pack 1 to 50).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "setNumber": { "type": "integer" },
+        "status": { "type": "string", "enum": ["passed", "failed"], "maxLength": 20 },
+        "bestScore": { "type": "integer" },
+        "lastScore": { "type": "integer" },
+        "attemptedCount": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "attempts": { "type": "integer" },
+        "pointsAwarded": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "setNumber",
+        "status",
+        "bestScore",
+        "lastScore",
+        "attempts",
+        "pointsAwarded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Immutable test history record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "testType": {
+          "type": "string",
+          "enum": ["mcq_bank", "paragraph_test", "two_unit_test", "full_mock", "unit_practice", "daily_challenge"],
+          "maxLength": 40
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "score": { "type": "integer" },
+        "totalMarks": { "type": "integer" },
+        "percentage": { "type": "integer" },
+        "passed": { "type": "boolean" },
+        "pointsEarned": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "testType",
+        "title",
+        "category",
+        "score",
+        "totalMarks",
+        "percentage",
+        "passed",
+        "pointsEarned",
+        "durationSeconds",
+        "createdAt"
+      ]
+    },
+    "BookmarkedQuestion": {
+      "title": "BookmarkedQuestion",
+      "description": "A bookmarked MCQ saved by a student for revision.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "questionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "questionText": { "type": "string", "minLength": 3, "maxLength": 1000 },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "explanation": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "sourceLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "questionId",
+        "questionText",
+        "options",
+        "correctIndex",
+        "explanation",
+        "subject",
+        "sourceLabel",
+        "createdAt"
+      ]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "JazzCash / Easypaisa payout request submitted by a student.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userEmail": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "accountName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "method": { "type": "string", "enum": ["JazzCash", "Easypaisa"], "maxLength": 20 },
+        "phoneNumber": { "type": "string", "minLength": 11, "maxLength": 15, "pattern": "^03[0-9]{9}$" },
+        "pointsRequested": { "type": "integer" },
+        "rupeesAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"], "maxLength": 20 },
+        "adminNote": { "type": "string", "maxLength": 250 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "userEmail",
+        "accountName",
+        "method",
+        "phoneNumber",
+        "pointsRequested",
+        "rupeesAmount",
+        "status",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamUpdate": {
+      "title": "ExamUpdate",
+      "description": "Admin-published recruitment and syllabus update.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "region": { "type": "string", "enum": ["Pakistan", "AJK"], "maxLength": 20 },
+        "dateLabel": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "deadlineLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "summary": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "targetOrgId": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetPostId": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "department",
+        "region",
+        "dateLabel",
+        "deadlineLabel",
+        "summary",
+        "targetOrgId",
+        "targetPostId",
+        "createdAt"
+      ]
+    },
+    "CustomPost": {
+      "title": "CustomPost",
+      "description": "Admin-published custom post syllabus and study summary.",
+      "type": "object",
+      "properties": {
+        "orgId": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "orgName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "region": { "type": "string", "enum": ["Pakistan", "AJK"], "maxLength": 20 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "bpsOrRank": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "eligibility": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "totalMarks": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "passingCriteria": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "unitTitle": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "unitSummary": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "urduSummary": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orgId",
+        "orgName",
+        "region",
+        "category",
+        "title",
+        "bpsOrRank",
+        "eligibility",
+        "totalMarks",
+        "durationMinutes",
+        "passingCriteria",
+        "unitTitle",
+        "unitSummary",
+        "urduSummary",
+        "createdAt"
+      ]
+    },
+    "StudyVideo": {
+      "title": "StudyVideo",
+      "description": "Admin-published YouTube or Facebook study lecture link.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "platform": { "type": "string", "enum": ["YouTube", "Facebook"], "maxLength": 20 },
+        "videoUrl": { "type": "string", "minLength": 10, "maxLength": 400, "pattern": "^https://.*$" },
+        "orgId": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "orgName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "platform",
+        "videoUrl",
+        "orgId",
+        "orgName",
+        "subject",
+        "description",
+        "createdAt"
+      ]
+    },
+    "AuthorProfile": {
+      "title": "AuthorProfile",
+      "description": "Public author profile and website launch metadata editable by admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "launchedDate": { "type": "string", "minLength": 4, "maxLength": 60 },
+        "bio": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "photoUrl": { "type": "string", "maxLength": 350000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "role",
+        "location",
+        "launchedDate",
+        "bio",
+        "photoUrl",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Publicly readable non-PII student ranking entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "goalExam": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "totalPoints": { "type": "integer" },
+        "completedSetsCount": { "type": "integer" },
+        "streakCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "goalExam",
+        "totalPoints",
+        "completedSetsCount",
+        "streakCount",
+        "updatedAt"
+      ]
+    },
+    "ReferralCode": {
+      "title": "ReferralCode",
+      "description": "Publicly resolvable referral code mapping (PII-free).",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[A-Z0-9]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "ownerUid", "ownerName", "createdAt"]
+    },
+    "ReferralClaim": {
+      "title": "ReferralClaim",
+      "description": "Single-use referral claim record linking an invited student to their referrer.",
+      "type": "object",
+      "properties": {
+        "claimantUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referrerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[A-Z0-9]+$" },
+        "bonusPoints": { "type": "integer" },
+        "rewardedToReferrer": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["claimantUid", "referrerUid", "code", "bonusPoints", "rewardedToReferrer", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Public contact form inquiry submitted by visitors or students, readable only by admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile containing PII, goals, MCQ pack points, and 5000 MCQs unlock state."
+    },
+    "/users/{userId}/setProgress/{setId}": {
+      "schema": { "$ref": "#/entities/SetProgress" },
+      "description": "Per-pack attempted, correct, wrong, and points earned for Packs 1 to 50."
+    },
+    "/users/{userId}/testHistory/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "Chronological student test attempt logs."
+    },
+    "/users/{userId}/bookmarks/{questionId}": {
+      "schema": { "$ref": "#/entities/BookmarkedQuestion" },
+      "description": "Student-saved revision bookmarks."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Legacy leaderboard collection (retained for schema compatibility)."
+    },
+    "/referralCodes/{code}": {
+      "schema": { "$ref": "#/entities/ReferralCode" },
+      "description": "Legacy referral code records."
+    },
+    "/referralClaims/{claimantUid}": {
+      "schema": { "$ref": "#/entities/ReferralClaim" },
+      "description": "Legacy referral claims."
+    },
+    "/withdrawalRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/WithdrawalRequest" },
+      "description": "Legacy payout requests managed by admin."
+    },
+    "/examUpdates/{updateId}": {
+      "schema": { "$ref": "#/entities/ExamUpdate" },
+      "description": "Publicly readable exam updates managed by admin."
+    },
+    "/customPosts/{postId}": {
+      "schema": { "$ref": "#/entities/CustomPost" },
+      "description": "Publicly readable custom post syllabi managed by admin."
+    },
+    "/studyVideos/{videoId}": {
+      "schema": { "$ref": "#/entities/StudyVideo" },
+      "description": "Publicly readable YouTube and Facebook study video links managed by admin."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AuthorProfile" },
+      "description": "Publicly readable site author/founder metadata managed by admin."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact Us form messages; public write-once create, admin-only read/delete."
+    }
+  }
+}
